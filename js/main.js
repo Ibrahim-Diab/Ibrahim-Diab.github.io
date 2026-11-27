@@ -166,6 +166,27 @@
     }).join("");
   }
 
+  // ── Hero iPhone: one home-screen icon per project ──────────────
+  function renderHomescreen() {
+    var host = $("#hero-apps");
+    var dockHost = $("#hero-dock");
+    if (!host) return;
+    // Featured apps sit in the dock (no labels, like iOS); the rest fill the grid.
+    var dock = PROJECTS.filter(function (p) { return p.featured; })
+      .sort(function (a, b) { return a.featured.order - b.featured.order; })
+      .slice(0, 4);
+    var grid = byStatus().filter(function (p) { return dock.indexOf(p) < 0; });
+    function icon(p, i, label) {
+      return '<li style="--icon-i:' + i + '">' +
+        '<button class="homescreen__app" type="button" data-open="' + esc(p.id) + '" aria-label="Open ' + esc(p.name) + ' screenshots">' +
+          '<img src="' + esc(p.icon) + '" alt="" width="60" height="60" decoding="async">' +
+          (label ? '<span class="homescreen__label" aria-hidden="true">' + esc(p.name) + "</span>" : "") +
+        "</button></li>";
+    }
+    host.innerHTML = grid.map(function (p, i) { return icon(p, i, true); }).join("");
+    if (dockHost) dockHost.innerHTML = dock.map(function (p, i) { return icon(p, grid.length + i, false); }).join("");
+  }
+
   function renderFilters() {
     var host = $("#filters");
     var keys = ["all"].concat(Object.keys(CATEGORIES));
@@ -388,6 +409,49 @@
     });
   }
 
+  // Dynamic Island hint: opens once to say the icons are tappable, then closes
+  // for good. If the phone scrolls away first, it waits until it's back.
+  function initIslandHint() {
+    var pill = $("#island-hint");
+    var phone = $(".iphone");
+    if (!pill || !phone) return;
+    var timer = null;
+    var visible = true;
+    var done = false;
+    var FIRST = 1900, HOLD = 3200;
+
+    function schedule(fn, ms) { clearTimeout(timer); timer = setTimeout(fn, ms); }
+    function open() {
+      if (done || !visible || document.hidden) return;
+      pill.classList.add("is-open");
+      schedule(close, HOLD);
+    }
+    function close() {
+      pill.classList.remove("is-open");
+      done = true;
+    }
+
+    phone.addEventListener("click", function (e) {
+      if (!e.target.closest("[data-open]")) return;
+      done = true;
+      clearTimeout(timer);
+      pill.classList.remove("is-open");
+    });
+
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        var was = visible;
+        visible = entries[0].isIntersecting;
+        if (visible && !was && !done) schedule(open, 900);
+        if (!visible) {
+          clearTimeout(timer);
+          pill.classList.remove("is-open");
+        }
+      }).observe(phone);
+    }
+    schedule(open, FIRST);
+  }
+
   // Counts the stat numbers up once they scroll into view.
   function initCounters() {
     var stats = [].slice.call(document.querySelectorAll(".stat__value"));
@@ -608,12 +672,14 @@
 
   document.addEventListener("DOMContentLoaded", function () {
     renderFeatured();
+    renderHomescreen();
     renderFilters();
     renderGrid();
     renderCounts();
     initSheet();
     initNav();
     initHero();
+    initIslandHint();
     initNavMotion();
     initCounters();
     initCascade();

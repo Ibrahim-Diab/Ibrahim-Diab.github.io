@@ -32,7 +32,7 @@
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Ibrahim Diab",
-    "jobTitle": "iOS Developer",
+    "jobTitle": "Senior iOS Developer",
     "email": "mailto:ibrahimdiab011@gmail.com",
     "address": { "@type": "PostalAddress", "addressLocality": "Cairo", "addressCountry": "EG" },
     "url": "https://ibrahim-diab.github.io/portfolio.github.io/",
@@ -98,6 +98,38 @@
           <li><a class="link link--external" href="https://stackoverflow.com/users/20919824/ibrahim-diab" target="_blank" rel="noopener">Stack Overflow</a></li>
         </ul>
       </div>
+
+      <!-- iPhone home screen with every app icon (rendered from js/projects.js) -->
+      <div class="hero__device">
+        <div class="iphone" role="group" aria-label="Apps I've shipped">
+          <span class="iphone__btn iphone__btn--action" aria-hidden="true"></span>
+          <span class="iphone__btn iphone__btn--vol-up" aria-hidden="true"></span>
+          <span class="iphone__btn iphone__btn--vol-down" aria-hidden="true"></span>
+          <span class="iphone__btn iphone__btn--power" aria-hidden="true"></span>
+          <div class="iphone__bezel">
+            <div class="iphone__screen">
+              <div class="iphone__status" aria-hidden="true">
+                <span class="iphone__time">9:41</span>
+                <span class="iphone__island">
+                  <span class="island__pill" id="island-hint">
+                    <svg class="island__icon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M9 11.24V7.5a2.5 2.5 0 0 1 5 0v3.74c1.21-.81 2-2.18 2-3.74C16 5.01 13.99 3 11.5 3S7 5.01 7 7.5c0 1.56.79 2.93 2 3.74Zm9.84 4.63-4.54-2.26c-.17-.07-.35-.11-.54-.11H13v-6a1.5 1.5 0 0 0-3 0v10.74l-3.43-.72a1.12 1.12 0 0 0-1.03 1.88l4.01 4.01c.28.27.66.44 1.06.44h6.79c.75 0 1.33-.55 1.44-1.28l.75-5.27c.01-.07.02-.14.02-.2 0-.62-.38-1.16-.91-1.38Z"/></svg>
+                    <span class="island__text">Tap any app to see screenshots</span>
+                  </span>
+                </span>
+                <span class="iphone__indicators">
+                  <svg viewBox="0 0 18 12" width="17" height="11"><rect x="0" y="8" width="3" height="4" rx="1" fill="currentColor"/><rect x="5" y="5.5" width="3" height="6.5" rx="1" fill="currentColor"/><rect x="10" y="3" width="3" height="9" rx="1" fill="currentColor"/><rect x="15" y="0" width="3" height="12" rx="1" fill="currentColor"/></svg>
+                  <svg viewBox="0 0 16 12" width="15" height="11"><path fill="currentColor" d="M8 2.3c2.2 0 4.2.85 5.7 2.25l1.1-1.13A9.6 9.6 0 0 0 8 .7 9.6 9.6 0 0 0 1.2 3.42l1.1 1.13A8.1 8.1 0 0 1 8 2.3Zm0 3.2c1.3 0 2.5.5 3.4 1.33l1.1-1.13A6.4 6.4 0 0 0 8 3.9c-1.75 0-3.33.68-4.5 1.8l1.1 1.13A4.9 4.9 0 0 1 8 5.5Zm0 3.2c-.5 0-.95.18-1.3.5L8 10.5l1.3-1.3A1.9 1.9 0 0 0 8 8.7Z"/></svg>
+                  <span class="iphone__battery"></span>
+                </span>
+              </div>
+              <ul class="homescreen" id="hero-apps"></ul>
+              <div class="iphone__dots" aria-hidden="true"><span></span><span></span><span></span></div>
+              <ul class="iphone__dock" id="hero-dock"></ul>
+              <span class="iphone__home" aria-hidden="true"></span>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -110,8 +142,8 @@
           <h2 class="t-display-lg" id="about-title">Production iOS, from first commit to App Store.</h2>
         </div>
         <div class="about__copy">
-          <p>I'm an iOS developer based in Cairo with 4+ years of experience building native apps. At Awamer Alshabaka (AAIT) I designed the Swift 6 base project that our new apps are built on, using Clean Architecture, MVVM + Coordinator and modern concurrency.</p>
-          <p>My apps cover ride-hailing, logistics, micromobility, commerce, real estate and education, mostly for the Saudi market. They're Arabic-first, right-to-left interfaces with live maps, real-time sockets and in-app payments, and I use AI tooling (LLMs, agents and MCP) day to day to ship faster.</p>
+          <p>I'm a senior iOS developer based in Cairo with 4+ years of experience building native apps. At iCraftSA I architected the SwiftUI base project our new apps are built on, in Swift 6 with strict concurrency, @Observable and async/await, adopting iOS 26 APIs as Apple ships them.</p>
+          <p>My apps cover ride-hailing, logistics, micromobility, commerce, real estate and education, mostly for the Saudi market. They're Arabic-first, right-to-left interfaces with live maps, real-time sockets and in-app payments, and I design AI-agent workflows, connecting LLMs to Figma, Firebase and our bug tracker through MCP servers, to take features from design to tested, released Swift code.</p>
         </div>
       </div>
       <dl class="stats reveal">
@@ -162,8 +194,24 @@
       <div class="timeline">
         <article class="timeline__row reveal">
           <div class="timeline__meta">
+            <p class="t-body-strong">iCraftSA</p>
+            <p class="t-caption t-muted">Jun 2026 – Present</p>
+          </div>
+          <div>
+            <h3 class="t-tagline timeline__role">Senior iOS Developer</h3>
+            <ul class="bullets">
+              <li>Architected the company's SwiftUI base project in Swift 6 with strict concurrency, @Observable and async/await, the foundation of the team's new apps.</li>
+              <li>Shipped client, captain and provider apps for ride-hailing and delivery, adopting iOS 26 APIs with iOS 17 support.</li>
+              <li>Designed AI-agent workflows that connect LLMs to Figma, Firebase and the bug tracker through MCP servers, using tool calling, context engineering and reusable skills to turn designs into production Swift code.</li>
+              <li>Automated testing and releases with AI agents: XCUITest flows on real devices, crash triage and TestFlight delivery.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="timeline__row reveal">
+          <div class="timeline__meta">
             <p class="t-body-strong">Awamer Alshabaka (AAIT)</p>
-            <p class="t-caption t-muted">May 2023 – Present</p>
+            <p class="t-caption t-muted">May 2023 – May 2026</p>
           </div>
           <div>
             <h3 class="t-tagline timeline__role">iOS Developer</h3>
@@ -259,8 +307,8 @@
           <p class="t-caption">Core Data with offline sync, AVFoundation, AVKit, QR scanning, Kingfisher.</p>
         </div>
         <div class="skill-card reveal">
-          <h3 class="t-body-strong">Tooling &amp; AI</h3>
-          <p class="t-caption">Git, SPM, CocoaPods, TestFlight, App Store Connect, Crashlytics, unit testing, LLM-assisted workflows and MCP.</p>
+          <h3 class="t-body-strong">AI agents &amp; tooling</h3>
+          <p class="t-caption">AI agents, MCP servers, tool calling, context engineering, XCTest, XCUITest, SwiftLint, TestFlight and SPM.</p>
         </div>
       </div>
     </div>

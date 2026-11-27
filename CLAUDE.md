@@ -8,8 +8,8 @@ Static portfolio website for Ibrahim Diab (iOS Developer). No build tools, no pa
 
 ## Architecture
 
-- **`index.html`** — Static sections: frosted black nav, centred hero (circular portrait above the eyebrow, on black), About + stats, placeholder `#work` for featured tiles, `#apps` grid, Experience, Capabilities, Contact, footer, and a native `<dialog>` project sheet.
-- **`js/projects.js`** — Single source of truth for every project (`PROJECTS`, `CATEGORIES`). Featured tiles, the app grid, filter chips, the shipped-apps count and the screenshot sheet are all rendered from it.
+- **`index.html`** — Static sections: frosted black nav, two-column hero on black (left-aligned copy with the circular portrait; on the right a realistic iPhone (titanium frame and side buttons, status bar, wallpaper) whose home screen shows every app icon, with the featured apps in the dock; tapping one opens its screenshot sheet), About + stats, placeholder `#work` for featured tiles, `#apps` grid, Experience, Capabilities, Contact, footer, and a native `<dialog>` project sheet.
+- **`js/projects.js`** — Single source of truth for every project (`PROJECTS`, `CATEGORIES`). Featured tiles, the hero iPhone home screen, the app grid, filter chips, the shipped-apps count and the screenshot sheet are all rendered from it.
 - **`js/main.js`** — Renders the data, filter chips, the project sheet (tabs per app, horizontal screenshot track), mobile nav toggle, and the motion layer.
 - **`css/style.css`** — Token layer on `:root` first (colors, type scale, spacing, radii, the single product shadow), then components. Components reference tokens only — no raw hex.
 
@@ -29,18 +29,19 @@ Screenshots go in `Projects_Images/<Name>/` as ~460px-wide WebP; icons in `App_I
 - One accent (`--color-primary`, `#2997ff` on dark surfaces). One shadow, on product screenshots only.
 - Body 17px; weights 300/400/600/700 only (no 500); headlines 600 with negative tracking.
 - Full-bleed tiles alternate light/parchment/dark with no borders — the surface change is the divider. Never put two dark tiles next to each other.
-- Radii only from the token scale (0/5/8/11/18/pill). Buttons press with `scale(0.95)`; no hover states.
+- Radii only from the token scale (0/5/8/11/18/pill). Exception: `--radius-device` / `--radius-device-screen` for the hero iPhone hardware. Buttons press with `scale(0.95)`; no hover states.
 
 ## Motion
 
 Entrance states live in CSS; `js/main.js` only decides when to release them. Animate opacity and transform only.
 
 - `.reveal` (plus `--soft`, `--zoom`, `--right`, `--slow`) hides an element until an IntersectionObserver adds `.is-visible`. Stagger with an inline `--anim-delay`.
-- The hero animates on load: `body.is-loaded` releases `.hero__copy > *` (the portrait included), set over two animation frames so the start state paints first.
+- The hero animates on load: `body.is-loaded` releases `.hero__copy > *` (the portrait included), then the hero iPhone and its icons (staggered by `--icon-i`), set over two animation frames so the start state paints first.
 - `[data-parallax="<px>"]` elements get a scroll-linked `--parallax` offset written in one rAF pass; CSS applies `translate3d`.
 - Stat numbers count up once in view; filtering replays the card entrance; the sheet fades and scales, and its screenshots stagger in.
 - A tray or dialog cannot transition out of `display: none` — keep it laid out and use `visibility`/`opacity` (see the mobile nav tray).
 - The hero eyebrow types through `data-roles` (one pending timer, paused off-screen); app cards tilt toward a mouse pointer with a glow (`initTilt`, fine pointers only); section heads with `.reveal--cascade` stagger their children; the nav shows reading progress and the active section; a back-to-top button appears after the first screen. All scroll-linked work runs from one `scrollTasks` loop.
+- The hero iPhone's Dynamic Island (`initIslandHint`) grows into a "Tap any app" pill (scale + opacity), holds, then shrinks. It shows once per page load (waiting until the phone is on screen) and never if an app is opened first.
 - Everything above is disabled under `prefers-reduced-motion: reduce`, in both the stylesheet and `reduceMotion()`.
 
 ## Assets
